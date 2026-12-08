@@ -1,20 +1,19 @@
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Exercise (Chapter 7: Collections) — making a class {@code Iterable}.
  *
- * A class that implements {@code Iterable<E>} can be used in an enhanced
- * for-loop ("for-each"). {@code Week} already declares
- * {@code implements Iterable<String>}, but its {@link #iterator()} method is not
- * finished. Complete it so it yields the seven days in order (Sunday first).
- * Edit only this file.
+ * <p>A class that implements {@code Iterable<E>} can be used in an enhanced for-loop ("for-each").
+ * {@code Week} already declares {@code implements Iterable<String>}, but its {@link #iterator()}
+ * method is not finished. Complete it so it yields the seven days in order (Sunday first). Edit
+ * only this file.
  *
- * How iteration works: {@code for (String day : week)} calls {@code week.iterator()}
- * once to get an {@code Iterator<String>}, then repeatedly calls {@code hasNext()}
- * and {@code next()} on it.
+ * <p>How iteration works: {@code for (String day : week)} calls {@code week.iterator()} once to get
+ * an {@code Iterator<String>}, then repeatedly calls {@code hasNext()} and {@code next()} on it.
  *
- * Relevant reading: Chapter 7. Collections.
+ * <p>Relevant reading: Chapter 7. Collections.
  */
 public class Week implements Iterable<String> {
 
@@ -32,6 +31,23 @@ public class Week implements Iterable<String> {
     return days[i];
   }
 
+  private class WeekIterator implements Iterator<String> {
+    private int index = 0;
+
+    @Override
+    public boolean hasNext() {
+      return index < days.length;
+    }
+
+    @Override
+    public String next() {
+      if (!hasNext()) {
+        throw new NoSuchElementException();
+      }
+      return days[index++];
+    }
+  }
+
   @Override
   public Iterator<String> iterator() {
     // TODO: return an Iterator<String> that yields days[0], days[1], ... in
@@ -41,7 +57,7 @@ public class Week implements Iterable<String> {
     //         - next() returns the next day and advances, or throws
     //           java.util.NoSuchElementException if none remain.
     //       Replace the empty iterator below with an instance of your class.
-    return Collections.emptyIterator();
+    return new WeekIterator();
   }
 
   /** Prints each day of the week, one per line. */
